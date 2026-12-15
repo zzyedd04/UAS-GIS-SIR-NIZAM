@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FLOODMAP – Pemetaan Daerah Rawan Banjir Kota Banda Aceh</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/maplibre-gl@5.8.0/dist/maplibre-gl.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <div id="map" aria-label="Peta interaktif"></div>
+
+  <section class="glass search" aria-label="Pencarian">
+    <div class="brand">
+      <img src="assets/logo.svg" alt="Logo FLOODMAP" width="40" height="40">
+      <div><h1>FLOODMAP</h1><p>Flood Hazard Mapping System</p></div>
+    </div>
+    <form id="searchForm" role="search">
+      <input id="searchInput" type="search" placeholder="Desa, kecamatan, lokasi…" autocomplete="off" aria-label="Cari lokasi di Banda Aceh">
+      <button type="submit">Cari</button>
+    </form>
+    <ul id="results" hidden></ul>
+  </section>
+
+  <nav class="controls" aria-label="Navigasi peta">
+    <div class="glass group">
+      <button id="zoomIn" title="Perbesar" aria-label="Perbesar">＋</button>
+      <button id="zoomOut" title="Perkecil" aria-label="Perkecil">－</button>
+    </div>
+    <div class="glass group">
+      <button id="home" title="Kembali ke Banda Aceh" aria-label="Kembali ke Banda Aceh">
+        <svg viewBox="0 0 24 24"><path d="M20 4 4 11l7 2 2 7z"/></svg></button>
+      <button id="locate" title="Lokasi saya" aria-label="Lokasi saya">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg></button>
+      <button id="globe" title="Tampilan globe" aria-label="Tampilan globe">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-6 6-6 12 0 18M12 3c6 6 6 12 0 18"/></svg></button>
+      <button id="layersBtn" title="Layer dan data" aria-label="Layer dan data" aria-expanded="true">
+        <svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5"/></svg></button>
+    </div>
+  </nav>
+
+  <section id="panel" class="glass panel" aria-label="Layer, legenda, dan data">
+    <div class="segmented" role="group" aria-label="Jenis peta">
+      <button data-base="standar" aria-pressed="true">Standar</button>
+      <button data-base="hibrid" aria-pressed="false">Hibrid</button>
+      <button data-base="satelit" aria-pressed="false">Satelit</button>
+    </div>
+    <h2>Bahaya Banjir</h2>
+    <label class="switch"><span>InaRISK (BNPB)</span><input type="checkbox" id="toggleInarisk" checked></label>
+    <label class="switch"><span>Data GeoJSON saya</span><input type="checkbox" id="toggleUpload" disabled></label>
+    <label class="switch"><span>Batas Kota Banda Aceh</span><input type="checkbox" id="toggleBoundary" checked></label>
+    <label class="range">Transparansi layer banjir<input type="range" id="opacity" min="10" max="100" value="55"></label>
+    <ul class="legend">
+      <li><i style="background:#9c0800"></i>Tinggi <small>&gt; 0,666</small></li>
+      <li><i style="background:#ff9900"></i>Sedang <small>0,333 – 0,666</small></li>
+      <li><i style="background:#269c43"></i>Rendah <small>≤ 0,333</small></li>
+      <li id="legendOther" hidden><i style="background:#8e8e93"></i>Tidak terklasifikasi</li>
+    </ul>
+    <p id="dataInfo" class="info">Dataset GeoJSON belum dimasukkan.</p>
+    <h2>Jelajah Kecamatan</h2>
+    <select id="district" aria-label="Pilih kecamatan"><option value="">Pilih kecamatan…</option></select>
+    <button id="download" class="action">Unduh dataset kecamatan</button>
+    <label class="upload">Unggah GeoJSON<input type="file" id="file" accept=".geojson,.json,application/geo+json"></label>
+    <details><summary>Tentang data</summary>
+      <p>Bahaya banjir: raster Indeks Bahaya Banjir InaRISK (BNPB), resolusi 100 m. Batas wilayah: OpenStreetMap. Persentase per kecamatan adalah perkiraan hitungan aplikasi dari piksel InaRISK.</p>
+    </details>
+  </section>
+
+  <aside id="feature" class="glass feature" hidden aria-live="polite">
+    <button id="closeFeature" aria-label="Tutup">✕</button>
+    <h2 id="featureTitle"></h2>
+    <dl id="featureBody"></dl>
+  </aside>
+
+  <div id="toast" class="glass toast" role="status" hidden></div>
+
+  <script src="https://unpkg.com/maplibre-gl@5.8.0/dist/maplibre-gl.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/layers.js"></script>
+  <script src="js/basemap.js"></script>
+  <script src="js/district.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
